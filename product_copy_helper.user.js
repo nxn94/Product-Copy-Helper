@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Product-Copy-Helper
 // @namespace    nxn94_Product-Copy-Helper
-// @version      1.0.11
+// @version      1.0.12
 // @description  Copy the product title, link, or item number and price, including whether it's net or gross
 // @homepageURL  https://github.com/nxn94/Product-Copy-Helper
 // @downloadURL  https://raw.githubusercontent.com/nxn94/Product-Copy-Helper/main/product_copy_helper.user.js
@@ -140,6 +140,7 @@
         },
         'greencell.global': {
             title: [
+                'h1.product-main-name',
                 '.product-info-main h1.page-title',
                 '.page-title-wrapper h1.page-title',
                 '.product-info-main [itemprop="name"]',
