@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Product-Copy-Helper
 // @namespace    nxn94_Product-Copy-Helper
-// @version      1.0.10
+// @version      1.0.11
 // @description  Copy the product title, link, or item number and price, including whether it's net or gross
 // @homepageURL  https://github.com/nxn94/Product-Copy-Helper
 // @downloadURL  https://raw.githubusercontent.com/nxn94/Product-Copy-Helper/main/product_copy_helper.user.js
@@ -16,6 +16,7 @@
 // @match        *://*.accessoires-asus.com/*
 // @match        *://*.fixpart.de/*
 // @match        *://*.fixshop-online.de/*
+// @match        *://*.greencell.global/*
 // @match        *://*.aswo.com/*
 // @grant        GM_setClipboard
 // @run-at       document-idle
@@ -58,7 +59,8 @@
         'smartpart4u.de': 'brutto',
         'accessoires-asus.com': 'brutto',
         'fixpart.de': 'brutto',
-        'fixshop-online.de': 'brutto'
+        'fixshop-online.de': 'brutto',
+        'greencell.global': 'brutto'
     };
 
     const DEFAULT_TAX_TYPE = 'brutto';
@@ -134,6 +136,15 @@
                 '.product-info-main .price-box .price',
                 '.product-info-main [itemprop="price"]',
                 '.product-info-main .price'
+            ]
+        },
+        'greencell.global': {
+            title: ['.product-info-main h1', '.page-title-wrapper h1', '[itemprop="name"]', 'h1'],
+            price: [
+                '.product-info-main .price-box .price',
+                '.product-info-main [itemprop="price"]',
+                '.product-info-main .price',
+                '[itemprop="price"]'
             ]
         }
     };
