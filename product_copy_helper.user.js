@@ -948,6 +948,52 @@
         return genericPrice ? addTaxLabel(extractPrice(genericPrice)) : '';
     }
 
+    function isIpcComputer() {
+        return location.hostname.toLowerCase().endsWith('ipc-computer.de');
+    }
+
+    async function ipcGrossPrice() {
+        if (!isIpcComputer()) return null;
+
+        const taxInfo = document.querySelector('.product-price-box .tax-info');
+        const currentTaxInfo = normalize(taxInfo ? taxInfo.textContent : '');
+        if (/inkl\.?\s*(?:\d+\s*%\s*)?MwSt/i.test(currentTaxInfo)) return null;
+        if (!/exkl\.?\s*(?:MwSt|USt)/i.test(currentTaxInfo)) return null;
+
+        try {
+            // IPC shows a different customer price when logged in. Requesting
+            // the same product without cookies returns its public gross price.
+            const response = await fetch(location.href, {
+                credentials: 'omit',
+                cache: 'no-store'
+            });
+            if (!response.ok) return 'Bruttopreis nicht abrufbar';
+
+            const html = await response.text();
+            const publicPage = new DOMParser().parseFromString(html, 'text/html');
+            const publicTaxInfo = normalize(
+                publicPage.querySelector('.product-price-box .tax-info')?.textContent || ''
+            );
+            if (!/inkl\.?\s*(?:\d+\s*%\s*)?MwSt/i.test(publicTaxInfo)) {
+                return 'Bruttopreis nicht abrufbar';
+            }
+
+            const priceElement = publicPage.querySelector(
+                '.product-price-box .price-value [itemprop="price"]'
+            );
+            const rawPrice = priceElement && priceElement.getAttribute('content');
+            const numericPrice = Number(rawPrice);
+            if (!Number.isFinite(numericPrice)) return 'Bruttopreis nicht abrufbar';
+
+            return numericPrice.toLocaleString('de-DE', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + ' € brutto';
+        } catch (error) {
+            return 'Bruttopreis nicht abrufbar';
+        }
+    }
+
     function productReference() {
         if (isAswo()) {
             return {
@@ -1011,9 +1057,9 @@
         return { type: 'Link', value: url.toString() };
     }
 
-    function clipboardContent() {
+    function clipboardContent(priceOverride) {
         const title = productTitle();
-        const price = productPrice() || 'nicht gefunden';
+        const price = priceOverride || productPrice() || 'nicht gefunden';
         const reference = productReference();
         const referenceLine = reference.type === 'Artikelnummer'
             ? 'Artikelnummer: ' + reference.value
@@ -1044,7 +1090,8 @@
     }
 
     async function copyProduct() {
-        const content = clipboardContent();
+        const ipcPrice = await ipcGrossPrice();
+        const content = clipboardContent(ipcPrice);
 
         if (navigator.clipboard && navigator.clipboard.write && typeof ClipboardItem !== 'undefined') {
             try {

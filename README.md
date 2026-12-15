@@ -71,6 +71,10 @@ The script currently contains dedicated configuration for:
 
 Generic product metadata and common product selectors are used as fallbacks where appropriate.
 
+### IPC-Computer
+
+When a logged-in page shows a net price, the script requests the same product page without login cookies and copies the public gross price. If IPC does not return a gross price, the copied price says `Bruttopreis nicht abrufbar` rather than labeling a net price as gross.
+
 ## Shop-Specific Behavior
 
 ### Amazon
