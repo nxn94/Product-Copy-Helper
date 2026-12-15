@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Product-Copy-Helper
 // @namespace    nxn94_Product-Copy-Helper
-// @version      1.0.12
+// @version      1.0.13
 // @description  Copy the product title, link, or item number and price, including whether it's net or gross
 // @homepageURL  https://github.com/nxn94/Product-Copy-Helper
 // @downloadURL  https://raw.githubusercontent.com/nxn94/Product-Copy-Helper/main/product_copy_helper.user.js
