@@ -66,6 +66,7 @@ The script currently contains dedicated configuration for:
 - Accessoires Asus
 - FixPart
 - FixShop
+- Green Cell
 - ASWO Shop
 
 Generic product metadata and common product selectors are used as fallbacks where appropriate.
@@ -169,7 +170,8 @@ const SHOP_TAX_TYPES = {
     'smartpart4u.de': 'brutto',
     'accessoires-asus.com': 'brutto',
     'fixpart.de': 'brutto',
-    'fixshop-online.de': 'brutto'
+    'fixshop-online.de': 'brutto',
+    'greencell.global': 'brutto'
 };
 ```
 
