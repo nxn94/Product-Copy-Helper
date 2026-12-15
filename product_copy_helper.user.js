@@ -139,7 +139,12 @@
             ]
         },
         'greencell.global': {
-            title: ['.product-info-main h1', '.page-title-wrapper h1', '[itemprop="name"]', 'h1'],
+            title: [
+                '.product-info-main h1.page-title',
+                '.page-title-wrapper h1.page-title',
+                '.product-info-main [itemprop="name"]',
+                '[itemprop="name"]'
+            ],
             price: [
                 '.product-info-main .price-box .price',
                 '.product-info-main [itemprop="price"]',
@@ -789,6 +794,11 @@
         if (isEetGroup()) {
             const eetTitle = eetProductTitle();
             if (eetTitle) return eetTitle;
+        }
+
+        if (location.hostname.toLowerCase().endsWith('greencell.global')) {
+            const product = jsonLdProducts().find(item => item && item.name);
+            if (product) return normalize(product.name);
         }
 
         const shop = currentShop();
